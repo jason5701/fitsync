@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. 기본 설정: 모바일 앱처럼 느끼게 하기 */
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* 터치 시 파란 박스 제거 */
+    overscroll-behavior-y: none; /* 스크롤 끝에서 튕김 방지 */
+  }
+}
+
+/* 2. 유틸리티 확장: 코드에서 사용된 특수 기능 정의 */
+@layer utilities {
+  /* 스크롤바 숨기기 (기능은 유지하되 눈에만 안 보이게) */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  /* 아이폰 하단 바(Home Indicator) 겹침 방지 */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+/* 크롬, 사파리 등 */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
